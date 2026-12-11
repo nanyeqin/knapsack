@@ -63,8 +63,19 @@ def _meet_in_middle(items, W):
             best = v
             rw.append(w)
             rv.append(v)
-    ans = 0
+    # Prune left the same way: drop any pair dominated by another pair
+    # with weight <= and value >=.
+    left.sort()
+    lw = []
+    lv = []
+    best = -1
     for w, v in left:
+        if v > best:
+            best = v
+            lw.append(w)
+            lv.append(v)
+    ans = 0
+    for w, v in zip(lw, lv):
         i = bisect_right(rw, W - w) - 1
         if i >= 0:
             tot = v + rv[i]
