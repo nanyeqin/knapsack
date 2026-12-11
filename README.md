@@ -16,4 +16,4 @@ Python 3.13, standard library only. Reads the batch from `/input/<id>.in` and wr
 
 ## Verification
 
-All 4 public examples in the kit pass byte-identically (ex1-brief, ex2-brief, ex3-edges, p1-practice), and the solver matches the pre-revision version exactly on 340 random differential cases (300 small cases with N up to 20, 40 large-weight cases with N up to 30) plus 100 direct meet-in-the-middle comparisons.
+All 4 public examples in the kit pass byte-identically (ex1-brief, ex2-brief, ex3-edges, p1-practice), and the solver matches the pre-revision version exactly on 340 random differential cases (300 small cases with N up to 20, 40 large-weight cases with N up to 30) plus 100 direct meet-in-the-middle comparisons. After the linear-merge Pareto revision: 289 further small-capacity cases match a naive DP exactly, and the Pareto frontier agrees with meet-in-the-middle on 120 large-weight cases (N 25–40, W = 10^12).
