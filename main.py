@@ -86,12 +86,27 @@ def _meet_in_middle(items, W):
 
 def _pareto(items, W):
     # Frontier of (weight, value) pairs, no pair dominated by another.
+    # Both frontier and the new pairs are weight-sorted, so merge them
+    # linearly instead of re-sorting the merged list on every item.
     frontier = [(0, 0)]
     for wi, vi in items:
         new = [(w + wi, v + vi) for w, v in frontier if w + wi <= W]
         if not new:
             continue
-        merged = sorted(frontier + new)
+        merged = []
+        i = j = 0
+        nf, nn = len(frontier), len(new)
+        while i < nf and j < nn:
+            fw, fv = frontier[i]
+            nw, nv = new[j]
+            if fw < nw or (fw == nw and fv >= nv):
+                merged.append(frontier[i])
+                i += 1
+            else:
+                merged.append(new[j])
+                j += 1
+        merged.extend(frontier[i:])
+        merged.extend(new[j:])
         pruned = []
         best = -1
         for w, v in merged:
